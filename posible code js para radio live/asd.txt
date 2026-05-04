@@ -1,0 +1,36 @@
+// ========== RADIO EN VIVO ==========
+const playBtn = document.getElementById('playRadioBtn');
+const radioAudio = document.getElementById('radioAudio');
+const radioStatus = document.getElementById('radioStatus');
+
+// 👇 REEMPLAZÁ ESTA URL POR TU STREAM DE AUDIO REAL
+// Ejemplo: "https://turadio.com:8000/stream.mp3"
+const RADIO_STREAM_URL = "https://stream.kick.com/RadioNuestraVoz887Chaco"; // Probá esta o cambiá
+
+let isRadioPlaying = false;
+
+playBtn.addEventListener('click', () => {
+  if (!isRadioPlaying) {
+    radioAudio.src = RADIO_STREAM_URL;
+    radioAudio.play().catch(error => {
+      console.error("Error al reproducir:", error);
+      radioStatus.textContent = "Offline";
+      playBtn.textContent = "▶";
+    });
+    playBtn.textContent = "⏸";
+    radioStatus.textContent = "88.7 FM 🔴";
+    isRadioPlaying = true;
+  } else {
+    radioAudio.pause();
+    playBtn.textContent = "▶";
+    radioStatus.textContent = "FM 88.7";
+    isRadioPlaying = false;
+  }
+});
+
+// Detectar cuando termina o falla
+radioAudio.addEventListener('error', () => {
+  radioStatus.textContent = "Desconectado";
+  playBtn.textContent = "▶";
+  isRadioPlaying = false;
+});
